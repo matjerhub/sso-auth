@@ -45,11 +45,18 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build Linux Zitadel binary
-        run: pnpm nx run @zitadel/api:build-linux
+      - name: Build Linux Zitadel binaries (amd64 and arm64)
+        run: |
+          pnpm nx run @zitadel/api:build-linux
+          mkdir -p .artifacts/bin/linux/amd64 .artifacts/bin/linux/arm64
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o .artifacts/bin/linux/amd64/zitadel.local .
+          CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -trimpath -ldflags="-s -w" -o .artifacts/bin/linux/arm64/zitadel.local .
 
       - name: Build login application
         run: pnpm nx run @zitadel/login:build
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
@@ -67,10 +74,9 @@ jobs:
           context: .
           file: apps/api/Dockerfile
           target: final
-          platforms: linux/amd64
+          platforms: linux/amd64,linux/arm64
           push: true
           build-args: |
-            TARGETPLATFORM=linux/amd64
             BINARY=zitadel.local
           tags: |
             ghcr.io/matjerhub/zitadel-api:prod
@@ -83,7 +89,7 @@ jobs:
         with:
           context: apps/login
           file: apps/login/Dockerfile
-          platforms: linux/amd64
+          platforms: linux/amd64,linux/arm64
           push: true
           tags: |
             ghcr.io/matjerhub/sso-auth-login:prod

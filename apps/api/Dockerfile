@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # Builder stage: Sets up the environment, installs dependencies, copies the Zitadel binary, and configures permissions for the application.
 # This stage produces a runnable image that can be used for debugging.
-FROM debian:latest AS builder
+FROM --platform=$BUILDPLATFORM debian:latest AS builder
 ARG TARGETPLATFORM
 # BINARY allows callers to pass a differently-named local build artifact.
 # Defaults to 'zitadel' for release builds; set to 'zitadel.local' for local dev builds.
