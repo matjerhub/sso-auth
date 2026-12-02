@@ -276,14 +276,14 @@ export async function registerUser(
     return completeFlowOrGetUrl(
       command.requestId && session.id
         ? {
-          sessionId: session.id,
-          requestId: command.requestId,
-          organization: session.factors.user.organizationId,
-        }
+            sessionId: session.id,
+            requestId: command.requestId,
+            organization: session.factors.user.organizationId,
+          }
         : {
-          loginName: session.factors.user.loginName,
-          organization: session.factors.user.organizationId,
-        },
+            loginName: session.factors.user.loginName,
+            organization: session.factors.user.organizationId,
+          },
       loginSettings?.defaultRedirectUri,
     );
   }
@@ -439,14 +439,14 @@ export async function registerUserAndLinkToIDP(
   return completeFlowOrGetUrl(
     command.requestId && session.id
       ? {
-        sessionId: session.id,
-        requestId: command.requestId,
-        organization: session.factors.user.organizationId,
-      }
+          sessionId: session.id,
+          requestId: command.requestId,
+          organization: session.factors.user.organizationId,
+        }
       : {
-        loginName: session.factors.user.loginName,
-        organization: session.factors.user.organizationId,
-      },
+          loginName: session.factors.user.loginName,
+          organization: session.factors.user.organizationId,
+        },
     loginSettings?.defaultRedirectUri,
   );
 }
