@@ -62,14 +62,14 @@ async function resolveRegistrationGrant(
 
   const mappings = [
     {
-      clientId: firstConfigured(process.env.MATJERHUB_SELLER_CLIENT_ID, process.env.ZITADEL_SELLER_CLIENT_ID),
-      projectId: firstConfigured(process.env.MATJERHUB_SELLER_PROJECT_ID, process.env.ZITADEL_SELLER_PROJECT_ID),
-      roleKey: firstConfigured(process.env.MATJERHUB_SELLER_REGISTRATION_ROLE, "seller_owner"),
+      clientId: firstConfigured(process.env.ZITADEL_SELLER_CLIENT_ID, process.env.MATJERHUB_SELLER_CLIENT_ID),
+      projectId: firstConfigured(process.env.ZITADEL_SELLER_PROJECT_ID, process.env.MATJERHUB_SELLER_PROJECT_ID),
+      roleKey: firstConfigured(process.env.ZITADEL_SELLER_REGISTRATION_ROLE, "seller_owner"),
     },
     {
-      clientId: firstConfigured(process.env.MATJERHUB_SUPPLIER_CLIENT_ID, process.env.ZITADEL_SUPPLIER_CLIENT_ID),
-      projectId: firstConfigured(process.env.MATJERHUB_SUPPLIER_PROJECT_ID, process.env.ZITADEL_SUPPLIER_PROJECT_ID),
-      roleKey: firstConfigured(process.env.MATJERHUB_SUPPLIER_REGISTRATION_ROLE, "supplier_owner"),
+      clientId: firstConfigured(process.env.ZITADEL_SUPPLIER_CLIENT_ID, process.env.MATJERHUB_SUPPLIER_CLIENT_ID),
+      projectId: firstConfigured(process.env.ZITADEL_SUPPLIER_PROJECT_ID, process.env.MATJERHUB_SUPPLIER_PROJECT_ID),
+      roleKey: firstConfigured(process.env.ZITADEL_SUPPLIER_REGISTRATION_ROLE, "supplier_owner"),
     },
   ];
 
